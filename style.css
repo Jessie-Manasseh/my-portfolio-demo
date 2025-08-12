@@ -1,0 +1,107 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General styles */
+body {
+    font-family: 'Times New Roman', Times, sans-serif;
+    background-color: #f9f4ef;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Top darker beige section */
+header {
+    background-color: #d9b99b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #c5a37e;
+}
+
+header img {
+    max-width: 100px;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #333;
+}
+
+/* Lighter beige main section */
+main {
+    background-color: #f5e6d3;
+    padding: 30px;
+}
+
+/* About Us section */
+#about {
+    margin-bottom: 40px;
+}
+
+#about h2 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    color: #444;
+}
+
+/* Services section - side by side layout */
+#services {
+    margin-bottom: 40px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.service {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.service h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* Contact/Collaboration form */
+#contact h2 {
+    margin-bottom: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form input, form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+form button {
+    background-color: #d9b99b;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+form button:hover {
+    background-color: #c5a37e;
+}

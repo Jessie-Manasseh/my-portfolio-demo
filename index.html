@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mantra Edge Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Mantra Edge Solutions — administrative & executive assistance, talent sourcing, business support, with interest in AI & digital solutions." />
+  <style>
+    :root{
+      --hero-bg:#7f5f3f; /* darker beige / brown */
+      --beige: #e9dcc7; /* main page beige */
+      --card: #f5eedf; /* light card beige (not white) */
+      --accent: #b0895e;
+      --muted:#6b6b6b;
+      --text:#222;
+      --max-width:1100px;
+    }
+    html{scroll-behavior:smooth}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--text);background:var(--beige);-webkit-font-smoothing:antialiased}
+
+    /* HERO BAND (darker beige / brown) */
+    .hero-band{background:var(--hero-bg);color:#fff;padding:48px 20px}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .hero-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .logo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+    .logo{width:96px;height:96px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#8a5f3a);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Libre Baskerville,serif;font-size:28px;font-weight:700}
+    .company-name{font-family:Libre Baskerville,serif;font-size:28px;margin:0;font-weight:700}
+    .slogan{color:rgba(255,255,255,0.9);margin:0;font-size:15px}
+
+    /* nav buttons inside hero band */
+    .hero-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .hero-nav a{background:rgba(255,255,255,0.08);color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,0.06)}
+    .hero-nav a:hover{background:rgba(255,255,255,0.12)}
+
+    /* MAIN (beige) */
+    main{background:var(--beige);padding:48px 0}
+    section{padding:28px 20px}
+    .section-inner{max-width:var(--max-width);margin:0 auto}
+
+    /* About */
+    .about p{color:var(--muted);line-height:1.7;font-size:16px}
+
+    /* decorative animated accent above services */
+    .services-accent{height:6px;background:linear-gradient(90deg,var(--accent),#8a5f3a);width:0;margin:14px auto 22px;border-radius:6px;animation:grow 1s ease forwards}
+    @keyframes grow{to{width:60%}}
+
+    /* Services grid - side-by-side always on desktop; horizontal scroll on small screens */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .service-card{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06);min-height:220px;transform:translateY(18px);opacity:0;transition:transform .6s ease,opacity .6s ease}
+    .service-card.in-view{transform:none;opacity:1}
+    .service-card h3{margin-top:0;color:var(--hero-bg)}
+    .service-card p{color:var(--muted);margin-bottom:10px}
+    .service-card ul{color:var(--muted);padding-left:18px}
+
+    /* ensure side-by-side behavior on small screens: horizontal scroll, no vertical stacking */
+    @media (max-width:980px){
+      .services-grid{display:grid;grid-auto-flow:column;grid-auto-columns:85%;gap:18px;overflow-x:auto;padding-bottom:8px}
+      .service-card{min-width:85%;}
+    }
+
+    /* Contact area */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:22px}
+    .contact-card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+    .contact-card h3{margin-top:0}
+    .contact-card p{color:var(--muted)}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:rgba(255,255,255,0.6)}
+    .contact-form button{background:var(--hero-bg);color:#fff;padding:12px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+
+    @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+    footer{padding:26px 20px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* accessibility focus */
+    a:focus{outline:3px solid rgba(176,136,94,0.25);outline-offset:3px}
+  </style>
+</head>
+<body>
+
+  <!-- HERO BAND (darker beige / brown) -->
+  <header class="hero-band">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="logo-wrap">
+          <img src="images/logo-placeholder.svg" alt="Company Logo" class="logo" />
+          <div style="text-align:center">
+            <h1 class="company-name">Mantra Edge Solutions</h1>
+            <p class="slogan">Simplifying Business. Amplifying Results.</p>
+          </div>
+        </div>
+
+        <nav class="hero-nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="#collaborate">Let's Work Together</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN (beige) -->
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-inner">
+        <h2>About Us</h2>
+        <p>Mantra Edge Solutions helps busy leaders and small teams get the time and clarity they need. We don’t do vague packages — we take practical pain points (messy calendars, slow hiring, leaky customer follow-ups) and turn them into tidy systems that actually save you hours every week. We’re curious about AI and the digital tools that make work feel less like a grind — expect smart prototypes and automation experiments as we grow.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES (with subtle animated accent) -->
+    <section id="services">
+      <div class="section-inner">
+        <h2>Our Services</h2>
+
+        <!-- subtle animated accent line -->
+        <div class="services-accent" aria-hidden="true"></div>
+
+        <div class="services-grid">
+
+          <article class="service-card" id="svc-1">
+            <h3>Administrative & Executive Assistance — Reclaim your day</h3>
+            <p>We clear your plate so you can lead. Think inbox triage that actually keeps only what matters, calendar triage that prevents double-books, and meeting prep that leaves you with clear next steps, not more questions.</p>
+            <ul>
+              <li>Priority inbox + calendar management</li>
+              <li>Concise meeting briefs & follow-up tracking</li>
+              <li>Travel planning, expense summaries & confidential admin</li>
+            </ul>
+          </article>
+
+          <article class="service-card" id="svc-2">
+            <h3>Talent Sourcing & Acquisition — Hire with confidence</h3>
+            <p>We find people who actually fit. Beyond job ads, we map the role, hunt quietly in the right networks, and deliver a curated shortlist with notes that help you hire faster and keep turnover low.</p>
+            <ul>
+              <li>Role scoping & tailored job ads</li>
+              <li>Targeted sourcing, screening & interview coordination</li>
+              <li>Onboarding help and short-term placements</li>
+            </ul>
+          </article>
+
+          <article class="service-card" id="svc-3">
+            <h3>Business Support Solutions — Make operations invisible (in a good way)</h3>
+            <p>From clean SOPs to CRM upkeep and client follow-ups, we build systems that hum. We also prototype small AI automations — simple bots that free up your time and give you clearer insights into your business.</p>
+            <ul>
+              <li>Process documentation, SOPs & workflow fixes</li>
+              <li>CRM maintenance, client communications & follow-ups</li>
+              <li>Research, reporting & AI-assisted automation prototypes</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-inner">
+        <h2>Contact & Collaboration</h2>
+        <div class="contact-grid">
+
+          <!-- left: message form -->
+          <div class="contact-card contact-form" id="collaborate">
+            <h3 style="margin-top:0">Let's Work Together</h3>
+            <p style="color:var(--muted)">This form is a demo for the portfolio. To receive messages, connect it to a backend (Formspree / Netlify Forms) or replace with your preferred endpoint.</p>
+            <form onsubmit="alert('Demo form — no submission configured. Connect to a backend to activate.');return false;">
+              <input type="text" name="name" placeholder="Your name" required style="margin-bottom:10px">
+              <input type="email" name="email" placeholder="Email address" required style="margin-bottom:10px">
+              <input type="text" name="company" placeholder="Company (optional)" style="margin-bottom:10px">
+              <textarea name="message" rows="5" placeholder="Tell us about your project" required style="margin-bottom:12px"></textarea>
+              <div style="display:flex;gap:12px;align-items:center">
+                <button type="submit">Send Message</button>
+                <div style="color:var(--muted);font-size:14px">Or reach us at <strong>09164392909</strong> | <a href="mailto:info@mantraedge.com">info@mantraedge.com</a></div>
+              </div>
+            </form>
+          </div>
+
+          <!-- right: quick details sidebar -->
+          <aside class="contact-card">
+            <h3 style="margin-top:0">Quick details</h3>
+            <p class="muted"><strong>Location:</strong> Remote / Nigeria (demo)</p>
+            <p class="muted"><strong>Availability:</strong> Flexible — project-based or retainer</p>
+            <p class="muted"><strong>Approach:</strong> Practical, discreet, and outcome-focused</p>
+            <p style="color:var(--muted)"><strong>Note:</strong> This is a portfolio demo and a work in progress. Services and packages will expand as the business grows.</p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">&copy; <span id="year"></span> Mantra Edge Solutions — Portfolio demo (work in progress)</div>
+  </footer>
+
+  <script>
+    // IntersectionObserver to trigger subtle entrance animation for service cards
+    document.addEventListener('DOMContentLoaded', function(){
+      const cards = document.querySelectorAll('.service-card');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        })
+      },{threshold:0.15});
+      cards.forEach(c=>io.observe(c));
+
+      // small accessibility: keyboard focus to anchors inside hero
+      const heroLinks = document.querySelectorAll('.hero-nav a');
+      heroLinks.forEach(a=>a.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') a.click(); }));
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
